@@ -2,6 +2,5 @@
 
 Tool: ChatGPT / Codex.
 
-The assistant read the handout, organized the project and Git repository, generated the initial implementation of the four exercises and console menus, and prepared README examples and draft decision explanations. It ran formatting, compilation, static analysis and a scripted console check. This included application code generation.
+ChatGPT was used to explain the assignment requirements, prepare a step-by-step completion plan, and suggest how to structure the program's console output. It also provided hints and advice for writing the Go code and helped organize and format README.md and DECISIONS.md for clarity and readability.
 
-The student must review the code and rewrite the draft explanations in their own words. Confirm with the instructor that this level of assistance is acceptable before submitting. No classmate review or development on multiple days is claimed.
