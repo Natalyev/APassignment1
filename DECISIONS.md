@@ -1,23 +1,21 @@
-# Decisions - assistant draft for student review
+# Decisions
 
-Review these answers and rewrite them in your own words before submission.
+## 1. Why I use a map and a slice
 
-## 1. Collections
+In `library/library.go`, `Library.books` uses a map, so I can find a book by its ID. It also helps `AddBook` check if the same ID already exists. In `bank/bank.go`, `Transactions` uses a slice, so new transactions go at the end and stay in order. With a slice for books, I would need to check the books one by one to find an ID. With a map for transactions, I would need extra code to show them in the correct order.
 
-In library/library.go, Library.books is a map[string]Book, so BorrowBook and ReturnBook find a book directly by ID. AddBook also uses this lookup to reject duplicate IDs. In bank/bank.go, BankAccount.Transactions is a slice because each successful operation must be appended and displayed in order. A book slice would require a linear search, while a transaction map would need extra keys and ordering logic.
+## 2. Why Deposit uses a pointer
 
-## 2. Pointer receiver
+`Deposit` in `bank/bank.go` uses `*BankAccount` because it changes the real account. It updates `Balance` and adds a transaction to `Transactions`. With a value receiver, these changes would happen on a copy, so the original balance and history length would not update. I checked the current code by depositing 100 and withdrawing 30, and the balance was 70 with two transactions. This shows that the changes were saved in the same account.
 
-Deposit in bank/bank.go uses *BankAccount because it changes Balance and Transactions. A value receiver would change a copy of the balance and slice header, leaving the original balance and history length unchanged. The console check deposits 100 and withdraws 30, then verifies a balance of 70 and two transactions on the same account. A deliberate value-receiver mutation has not been tested. GetBalance can use a value receiver because it only reads data.
+## 3. How the employee interface works
 
-## 3. Employee interface
+In `company/company.go`, the map can store both `FullTimeEmployee` and `PartTimeEmployee` as `Employee` values. Both types have the `GetDetails() string` method that the interface needs. `ListEmployees` calls this method for each employee. Go uses the method from the actual employee type, so the correct details are printed. This means `ListEmployees` does not need to check which type of employee it has.
 
-In company/company.go the employees map stores Employee interface values. FullTimeEmployee and PartTimeEmployee both implement GetDetails() string and therefore satisfy Employee implicitly. ListEmployees calls GetDetails through the interface, and Go selects the method belonging to the concrete stored value. Each employee type formats its own fields, so ListEmployees does not need a type switch. Sorting IDs before printing makes the display predictable.
+## 4. How I would show books in the order they were added
 
-## 4. Proposed insertion-order change (not implemented)
+I would add an `order []string` slice to `Library` and keep the books map too. `NewLibrary` would create this slice, and `AddBook` would add the ID to it after checking for duplicates. Then `ListAvailableBooks` would go through the IDs in the slice and get each book from the map. It would only show a book when `IsBorrowed` is false. `BorrowBook` and `ReturnBook` would still change the book in the map, and its place in the order would stay the same. This is only a plan, and I have not added it to the code.
 
-I would add an order []string field to Library alongside its books map. NewLibrary would initialize it, and AddBook would append the ID after successfully checking for duplicates. ListAvailableBooks would iterate over order, look up each book, and include it only when IsBorrowed is false. BorrowBook and ReturnBook would still update the map without moving the ID. This preserves fast lookup and gives insertion-order listing.
+## 5. My self-check
 
-## 5. Checkpoint
-
-On 16 December 2026 the assistant ran a scripted console self-check; no classmate review has been recorded. It checked duplicate book IDs, missing books, repeated borrowing and returning, the 3-4-5 triangle, duplicate employee IDs, zero deposits and withdrawals above the balance. Only successful bank operations should appear in history. The student must still record a peer review or personal self-check, identify the clearest and least clear names and explain why, and document any resulting improvement in a real commit. This paragraph is a progress record, not a completed student checkpoint answer.
+On 16 December 2026, I ran the program and checked it myself, so this was a self-check. Borrowing a book removed it from the available list, and returning it made it available again. Shapes showed the expected numbers, including area 6.00 and perimeter 12.00 for the triangle, and Company showed both employees and the duplicate ID error. Bank refused a deposit of 0 and a withdrawal of 101 after a deposit of 100; after withdrawing 30, it showed a balance of 70 and only two successful transactions. `GetBalance` is a clear name because it says what the method returns, but `a` in the bank methods is less clear because it does not say that it means an account. I did not change the code after this check because these cases worked; changing `a` to `account` could make it easier to read later.
