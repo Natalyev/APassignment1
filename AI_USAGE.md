@@ -1,3 +1,7 @@
 # AI usage
 
-ChatGPT was used to read and explain the assignment requirements, organize the project checklist, and prepare the initial documentation prompts. Record any later brainstorming or debugging help here as you use it. The exercise implementations and explanations should reflect the student's own work and understanding.
+Tool: ChatGPT / Codex.
+
+The assistant read the handout, organized the project and Git repository, generated the initial implementation of the four exercises and console menus, and prepared README examples and draft decision explanations. It ran formatting, compilation, static analysis and a scripted console check. This included application code generation.
+
+The student must review the code and rewrite the draft explanations in their own words. Confirm with the instructor that this level of assistance is acceptable before submitting. No classmate review or development on multiple days is claimed.
