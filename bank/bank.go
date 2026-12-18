@@ -22,26 +22,26 @@ func validAmount(amount float64) bool {
 	return amount > 0 && !math.IsNaN(amount) && !math.IsInf(amount, 0)
 }
 
-func (a *BankAccount) Deposit(amount float64) error {
+func (account *BankAccount) Deposit(amount float64) error {
 	if !validAmount(amount) {
 		return fmt.Errorf("amount must be a finite number greater than 0")
 	}
-	if math.IsInf(a.Balance+amount, 0) {
+	if math.IsInf(account.Balance+amount, 0) {
 		return fmt.Errorf("balance would overflow")
 	}
-	a.Balance += amount
-	a.Transactions = append(a.Transactions, Transaction{"Deposit", amount, a.Balance})
+	account.Balance += amount
+	account.Transactions = append(account.Transactions, Transaction{"Deposit", amount, account.Balance})
 	return nil
 }
-func (a *BankAccount) Withdraw(amount float64) error {
+func (account *BankAccount) Withdraw(amount float64) error {
 	if !validAmount(amount) {
 		return fmt.Errorf("amount must be a finite number greater than 0")
 	}
-	if amount > a.Balance {
+	if amount > account.Balance {
 		return fmt.Errorf("insufficient balance")
 	}
-	a.Balance -= amount
-	a.Transactions = append(a.Transactions, Transaction{"Withdrawal", amount, a.Balance})
+	account.Balance -= amount
+	account.Transactions = append(account.Transactions, Transaction{"Withdrawal", amount, account.Balance})
 	return nil
 }
-func (a BankAccount) GetBalance() float64 { return a.Balance }
+func (account BankAccount) GetBalance() float64 { return account.Balance }

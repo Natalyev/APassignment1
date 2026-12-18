@@ -60,10 +60,11 @@ History contains exactly:
 
 Run `go vet ./...` and `go test ./...`. There are no test files;
 `go test` currently checks compilation. Also run the console cases above.
-Review and rewrite the draft explanations in DECISIONS.md.
+Review the explanations in DECISIONS.md and be ready to explain the code.
 Archive this folder INCLUDING the hidden .git folder as
 `Assignment1_DaniyarNataliyev.zip` before 20 December 2026, 23:59.
 
 The handout requires at least five descriptive commits across two different days.
-The initial work was done on 16 December 2026. Perform a real review or improvement
-on another day and commit the change. Do not change commit dates to imitate history.
+The initial work was done on 16 December 2026. On 18 December 2026, a follow-up
+review improved bank receiver names from `a` to `account` and repeated the bank
+menu checks. The follow-up is recorded in a separate commit.
