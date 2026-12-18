@@ -30,7 +30,11 @@ func (account *BankAccount) Deposit(amount float64) error {
 		return fmt.Errorf("balance would overflow")
 	}
 	account.Balance += amount
-	account.Transactions = append(account.Transactions, Transaction{"Deposit", amount, account.Balance})
+	account.Transactions = append(account.Transactions, Transaction{
+		Type:         "Deposit",
+		Amount:       amount,
+		BalanceAfter: account.Balance,
+	})
 	return nil
 }
 func (account *BankAccount) Withdraw(amount float64) error {
@@ -41,7 +45,11 @@ func (account *BankAccount) Withdraw(amount float64) error {
 		return fmt.Errorf("insufficient balance")
 	}
 	account.Balance -= amount
-	account.Transactions = append(account.Transactions, Transaction{"Withdrawal", amount, account.Balance})
+	account.Transactions = append(account.Transactions, Transaction{
+		Type:         "Withdrawal",
+		Amount:       amount,
+		BalanceAfter: account.Balance,
+	})
 	return nil
 }
 func (account BankAccount) GetBalance() float64 { return account.Balance }
